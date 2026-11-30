@@ -18,7 +18,7 @@ Summary:	Shared library to access the contents of an iPod
 Summary(pl.UTF-8):	Biblioteka współdzielona do dostępu do zawartości iPodów
 Name:		libgpod
 Version:	0.8.3
-Release:	17
+Release:	18
 License:	GPL v2
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/gtkpod/%{name}-%{version}.tar.bz2
@@ -65,9 +65,9 @@ BuildRequires:	python-pygobject-devel >= 2.8.0
 BuildRequires:	rpm-pythonprov
 BuildRequires:	swig-python >= 1.3.24
 %endif
-Requires:	glib2 >= 1:2.16.0
-Requires:	libimobiledevice >= 1.1.5
-Requires:	libplist >= 2.3.0
+Requires:	glib2%{?_isa} >= 1:2.16.0
+Requires:	libimobiledevice%{?_isa} >= 1.1.5
+Requires:	libplist%{?_isa} >= 2.3.0
 Suggests:	udev-libgpod = %{version}-%{release}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -86,7 +86,7 @@ zapisywania z powrotem na iPoda.
 Summary:	UDEV rules and programs for iPod devices
 Summary(pl.UTF-8):	Reguły i programy używane przez UDEV dla urządzeń iPod
 Group:		Applications/System
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 Obsoletes:	hal-libgpod < 0.8.0-5
 
 %description -n udev-libgpod
@@ -101,9 +101,9 @@ biblioteką libgpod.
 Summary:	Header files for libgpod library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libgpod
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	gdk-pixbuf2-devel >= 2.6.0
-Requires:	glib2-devel >= 1:2.16.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	gdk-pixbuf2-devel%{?_isa} >= 2.6.0
+Requires:	glib2-devel%{?_isa} >= 1:2.16.0
 
 %description devel
 This is the package containing the header files for libgpod library.
@@ -115,7 +115,7 @@ Ten pakiet zawiera pliki nagłówkowe biblioteki libgpod.
 Summary:	Static libgpod library
 Summary(pl.UTF-8):	Statyczna biblioteka libgpod
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libgpod library.
@@ -140,10 +140,10 @@ Dokumentacja API biblioteki libgpod.
 Summary:	Module for libgpod access from Python
 Summary(pl.UTF-8):	Moduł Pythona umożliwiający korzystanie z biblioteki libgpod
 Group:		Development/Languages/Python
-Requires:	%{name} = %{version}-%{release}
-Requires:	python-libs
-Requires:	python-mutagen >= 1.8
-Requires:	python-pygobject >= 2.8.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	python-libs%{?_isa}
+Requires:	python-mutagen%{?_isa} >= 1.8
+Requires:	python-pygobject%{?_isa} >= 2.8.0
 
 %description -n python-gpod
 This is the libgpod Python support package.
@@ -156,7 +156,7 @@ Pythona.
 Summary:	C#/.NET library to access iPod content
 Summary(pl.UTF-8):	Biblioteka C#/.NET pozwalajaca na dostęp do iPoda
 Group:		Development/Languages
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description -n dotnet-%{name}-sharp
 C#/.NET library to access iPod content. Provides bindings to the
@@ -170,7 +170,7 @@ do biblioteki libgpod.
 Summary:	Development files for libgpod-sharp
 Summary(pl.UTF-8):	Development files for libgpod-sharp
 Group:		Development/Languages
-Requires:	dotnet-%{name}-sharp = %{version}-%{release}
+Requires:	dotnet-%{name}-sharp%{?_isa} = %{version}-%{release}
 Requires:	pkgconfig
 
 %description -n dotnet-%{name}-sharp-devel
