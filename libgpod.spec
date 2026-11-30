@@ -8,7 +8,7 @@
 #
 # Conditional build:
 %bcond_without	dotnet	# .NET bindings
-%bcond_without	python	# Python bindings
+%bcond_without	python	# Python (2.x) bindings
 
 %ifarch x32
 %undefine	with_dotnet
@@ -18,7 +18,7 @@ Summary:	Shared library to access the contents of an iPod
 Summary(pl.UTF-8):	Biblioteka współdzielona do dostępu do zawartości iPodów
 Name:		libgpod
 Version:	0.8.3
-Release:	19
+Release:	20
 License:	GPL v2
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/gtkpod/%{name}-%{version}.tar.bz2
@@ -63,7 +63,7 @@ BuildRequires:	python-devel >= 2.1.1
 BuildRequires:	python-mutagen >= 1.8
 BuildRequires:	python-pygobject-devel >= 2.8.0
 BuildRequires:	rpm-pythonprov
-BuildRequires:	swig-python >= 1.3.24
+BuildRequires:	swig3-python >= 1.3.24
 %endif
 Requires:	glib2%{?_isa} >= 1:2.16.0
 Requires:	libimobiledevice%{?_isa} >= 1.1.5
@@ -203,6 +203,7 @@ Pliki programistyczne biblioteki C#/.NET libgpod-sharp.
 %{__automake}
 %configure \
 	PYTHON=%{__python} \
+	SWIG=/usr/bin/swig-3 \
 	--disable-silent-rules \
 	--enable-gtk-doc \
 	--enable-mono%{!?with_dotnet:=no} \
