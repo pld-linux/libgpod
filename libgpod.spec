@@ -18,7 +18,7 @@ Summary:	Shared library to access the contents of an iPod
 Summary(pl.UTF-8):	Biblioteka współdzielona do dostępu do zawartości iPodów
 Name:		libgpod
 Version:	0.8.3
-Release:	20
+Release:	21
 License:	GPL v2
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/gtkpod/%{name}-%{version}.tar.bz2
@@ -142,7 +142,7 @@ Summary(pl.UTF-8):	Moduł Pythona umożliwiający korzystanie z biblioteki libgp
 Group:		Development/Languages/Python
 Requires:	%{name}%{?_isa} = %{version}-%{release}
 Requires:	python-libs%{?_isa}
-Requires:	python-mutagen%{?_isa} >= 1.8
+Requires:	python-mutagen >= 1.8
 Requires:	python-pygobject%{?_isa} >= 2.8.0
 
 %description -n python-gpod
